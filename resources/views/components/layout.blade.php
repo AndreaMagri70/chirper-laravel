@@ -16,8 +16,18 @@
             <a href="/" class="btn btn-ghost text-xl">🐦 Chirper</a>
         </div>
         <div class="navbar-end gap-2">
+         @auth
+            <a href="/profile" class="btn btn-outline">Profile</a>
+            <form method="POST" action="{{ route('logout') }}">
+                @csrf
+                <button type="submit" class="btn btn-error">Logout</button>
+            </form>              
+            
+
+        @else
             <a href="/login" class="btn btn-outline">Login</a>
             <a href="/register" class="btn btn-primary">Register</a>
+        @endauth
         </div>
     </nav>
 
